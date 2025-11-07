@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tiro Parabólico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Simulador Físico Escolar</h1>
+  </header>
+  <nav class="menu-bar">
+    <ul>
+      <li><a href="index.html"> Tiro Parabólico</a></li>
+      <li><a href="angulo.html"> Ángulo entre Rectas</a></li>
+      <li><a href="caida.html"> Caída Libre</a></li>
+    </ul>
+  </nav>
+
+  <div class="controls">
+    <label>Velocidad inicial (m/s): <input type="number" id="velocity" value="50"></label>
+    <label>Ángulo (°): <input type="number" id="angle" value="45"></label>
+    <label>Velocidad de animación: <input type="range" id="speedControl" min="1" max="100" value="50"></label>
+    <button onclick="startSimulation()">Disparar</button>
+  </div>
+
+  <canvas id="trajectoryCanvas"></canvas>
+  <div id="results"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

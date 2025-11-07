@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ángulo entre Rectas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Simulador Físico Escolar</h1></header>
+  <nav class="menu-bar">
+    <ul>
+      <li><a href="index.html"> Tiro Parabólico</a></li>
+      <li><a href="angulo.html"> Ángulo entre Rectas</a></li>
+      <li><a href="caida.html"> Caída Libre</a></li>
+    </ul>
+  </nav>
+
+  <div class="controls">
+    <label>Pendiente m₁: <input type="number" id="m1" value="1"></label>
+    <label>Pendiente m₂: <input type="number" id="m2" value="-1"></label>
+    <button onclick="calcularAngulo()">Calcular y Dibujar</button>
+  </div>
+
+  <canvas id="angleCanvas" width="600" height="400"></canvas>
+  <div id="results"></div>
+
+  <script>
+    function calcularAngulo() {
+      const m1 = parseFloat(document.getElementById("m1").value);
+      const m2 = parseFloat(document.getElementById("m2").value);
+      const tanTheta = Math.abs((m2 - m1) / (1 + m1 * m2));
+      const angleRad = Math.atan(tanTheta);
+      const angleDeg = angleRad * 180 / Math.PI;
+
+      document.getElementById("results").innerHTML = `
+        <strong>Ángulo entre rectas:</strong> ${angleDeg.toFixed(2)}°<br><br>
+        <details>
+          <summary><strong> Ver procedimiento</strong></summary>
+          <p>
+            tan(θ) = |(${m2} - ${m1}) / (1 + ${m1}·${m2})| = ${tanTheta.toFixed(4)}<br>
+            θ = arctan(${tanTheta.toFixed(4)}) = ${angleDeg.toFixed(2)}°
+          </p>
+        </details>
+      `;
+
+      dibujarRectas(m1, m2, angleDeg);
+    }
+
+    function dibujarRectas(m1, m2, angleDeg) {
+      const canvas = document.getElementById("angleCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const originX = canvas.width / 2;
+      const originY = canvas.height / 2;
+
+      ctx.strokeStyle = "#800000";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, originY);
+      ctx.lineTo(canvas.width, originY);
+      ctx.moveTo(originX, 0);
+      ctx.lineTo(originX, canvas.height);
+      ctx.stroke();
+
+      ctx.fillStyle = "#800000";
+      ctx.font = "12px Segoe UI";
+      for (let i = -5; i <= 5; i++) {
+        if (i !== 0) {
+          ctx.fillText(i, originX + i * 40 - 5, originY + 15);
+          ctx.fillText(i, originX - 20, originY - i * 40 + 5);
+        }
+      }
+
+      ctx.strokeStyle = "#FFD700";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, originY - m1 * originX);
+      ctx.lineTo(canvas.width, originY + m1 * (canvas.width - originX));
+      ctx.stroke();
+
+      ctx.strokeStyle = "#FF0000";
+      ctx.beginPath();
+      ctx.moveTo(0, originY - m2 * originX);
+      ctx.lineTo(canvas.width, originY + m2 * (canvas.width - originX));
+      ctx.stroke();
+
+      ctx.fillStyle = "#000";
+      ctx.font = "bold 14px Segoe UI";
+      ctx.fillText(`θ = ${angleDeg.toFixed(2)}°`, originX + 10, originY - 10);
+    }
+  </script>
+</body>
+</html>

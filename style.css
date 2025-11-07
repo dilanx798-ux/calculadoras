@@ -1,0 +1,118 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #ffffff;
+  color: #800000; /* rojo oscuro */
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #800000;
+  color: #FFD700;
+  padding: 20px;
+  border-bottom: 4px solid #FFD700;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.menu-bar {
+  background-color: #fff;
+  border-bottom: 3px solid #FFD700;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.menu-bar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-bar li {
+  margin: 0 20px;
+}
+
+.menu-bar a {
+  display: block;
+  padding: 14px 0;
+  color: #800000;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.menu-bar a:hover {
+  color: #FFD700;
+}
+
+.controls {
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #fdf6e3;
+  border: 2px solid #FFD700;
+  border-radius: 10px;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-weight: bold;
+  color: #800000;
+}
+
+input[type="number"],
+input[type="range"] {
+  padding: 6px;
+  border: 1px solid #FFD700;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #800000;
+  width: 160px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #FFD700;
+  color: #800000;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #e6c200;
+  transform: scale(1.05);
+}
+
+canvas {
+  border: 3px solid #FFD700;
+  background-color: #fff;
+  margin: 30px auto;
+  display: block;
+  box-shadow: 0 0 10px rgba(128,0,0,0.3);
+}
+
+#results {
+  margin-top: 20px;
+  font-size: 1.1em;
+  background-color: #fdf6e3;
+  border: 2px solid #FFD700;
+  border-radius: 10px;
+  padding: 15px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  color: #800000;
+}

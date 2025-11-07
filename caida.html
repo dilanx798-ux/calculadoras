@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Caída Libre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Simulador Físico Escolar</h1></header>
+  <nav class="menu-bar">
+    <ul>
+      <li><a href="index.html"> Tiro Parabólico</a></li>
+      <li><a href="angulo.html"> Ángulo entre Rectas</a></li>
+      <li><a href="caida.html"> Caída Libre</a></li>
+    </ul>
+  </nav>
+
+  <div class="controls">
+    <label>Altura (m): <input type="number" id="altura" value="100"></label>
+    <button onclick="simularCaida()">Simular</button>
+  </div>
+
+  <canvas id="caidaCanvas"></canvas>
+  <div id="results"></div>
+
+  <script>
+    const canvas = document.getElementById("caidaCanvas");
+    const ctx = canvas.getContext("2d");
+    const g = 9.8;
+
+    function simularCaida() {
+      const h = parseFloat(document.getElementById("altura").value);
+      const t = Math.sqrt(2 * h / g);
+      const v = g * t;
+
+      canvas.height = h * 5 + 50;
+      canvas.width = 200;
+
+      document.getElementById("results").innerHTML = `
+        <strong>Tiempo de caída:</strong> ${t.toFixed(2)} s<br>
+        <strong>Velocidad de impacto:</strong> ${v.toFixed(2)} m/s<br>
+        <strong>Ecuación de velocidad:</strong> v = g·t<br><br>
+        <details>
+          <summary><strong> Ver procedimiento</strong></summary>
+          <p>
+            <strong>1. Tiempo de caída:</strong><br>
+            t = √(2·h / g) = √(2·${h} / 9.8) = ${t.toFixed(2)} s<br><br>
+
+            <strong>2. Velocidad final:</strong><br>
+            v = g·t = 9.8·${t.toFixed(2)} = ${v.toFixed(2)} m/s
+          </p>
+        </details>
+      `;
+
+      animarCaida(h, t);
+    }
+
+    function animarCaida(h, tTotal) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let t = 0;
+      const dt = 0.05;
+      const scale = 5;
+
+      function animate() {
+        if (t > tTotal) return;
+        const y = 0.5 * g * t * t;
+        const canvasY = y * scale;
+
+        ctx.fillStyle = "red";
+        ctx.beginPath();
+        ctx.arc(canvas.width / 2, canvasY, 8, 0, 2 * Math.PI);
+        ctx.fill();
+
+        t += dt;
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+  </script>
+</body>
+</html>
